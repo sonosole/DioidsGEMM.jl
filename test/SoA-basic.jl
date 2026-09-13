@@ -11,5 +11,6 @@
     @test isempty(x) == false
     @test typeof(one(x)) == typeof(zero(x)) == typeof(x)
     @test all(Dioid{max,+}(a[1:2,3:4]) .== x[1:2,3:4])
+    @test all(Dioid{max,+}(map(exp,a)) .== map(exp,x))
 end
 

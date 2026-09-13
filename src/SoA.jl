@@ -52,3 +52,14 @@ function Base.setindex!(x::Dioid{⊞, ⊡, A}, v, i...) where {⊞, ⊡, A <: Ab
     setindex!(x.data, v, i...)
     return x
 end
+
+
+function Base.map(f::Function, x::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: AbstractArray}
+    return Dioid{⊞,⊡}(map(f, x.data))
+end
+
+function Base.map!(f::Function, x::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: AbstractArray}
+    map!(f, x.data)
+    return x
+end
+
