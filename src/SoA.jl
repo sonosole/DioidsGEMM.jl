@@ -6,3 +6,34 @@ function Base.show(io::IO, x::Dioid{⨁, ⨀, A}) where {⨁, ⨀, A <: Abstract
     print(io, "Dioid{$⨁,$⨀} contains ")
     display(x.data)
 end
+
+
+# Basic infos of inside array
+Base.size(x::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: AbstractArray} = size(x.data)
+Base.size(x::Dioid{⊞,⊡,A}, i::Int) where {⊞,⊡, A <: AbstractArray} = size(x.data, i)
+Base.axes(x::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: AbstractArray} = axes(x.data)
+Base.axes(x::Dioid{⊞,⊡,A}, i::Int) where {⊞,⊡, A <: AbstractArray} = axes(x.data, i)
+Base.ndims(::Type{Dioid{⊞,⊡,A}}) where {⊞,⊡, A <: AbstractArray} = ndims(A)
+Base.ndims(x::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: AbstractArray} = ndims(x.data)
+Base.length(x::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: AbstractArray} = length(x.data)
+Base.eachindex(x::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: AbstractArray} = eachindex(x.data)
+Base.isempty(x::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: AbstractArray} = isempty(x.data)
+Base.eltype(::Type{Dioid{⊞,⊡,A}}) where {⊞,⊡, A <: AbstractArray} = eltype(A)
+Base.eltype(x::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: AbstractArray} = eltype(A)
+
+# about creation of new
+function Base.similar(x::Dioid{⊞,⊡,A}, ::Type{T}=eltype(x), dims::Dims{N}=size(x)) where {⊞,⊡, A <: AbstractArray,T,N}
+    return Dioid{⊞,⊡}(similar(x.data, T, dims))
+end
+
+function Base.zero(x::Dioid{⊞, ⊡, A}) where {⊞, ⊡, A <: AbstractArray}
+    y = similar(x)
+    fill!(y.data, zero(Dioid{⊞,⊡,eltype(A)}))
+    return y
+end
+
+function Base.one(x::Dioid{⊞, ⊡, A}) where {⊞, ⊡, A <: AbstractArray}
+    y = similar(x)
+    fill!(y.data, one(Dioid{⊞,⊡,eltype(A)}))
+    return y
+end

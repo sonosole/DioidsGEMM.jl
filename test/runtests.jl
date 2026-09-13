@@ -1,6 +1,8 @@
 using Test, Random
 using Dioids, DioidsGEMM
 
+include("SoA-basic.jl")
+
 Random.seed!(floor(Int, time()))
 
 @testset "Vector * Matrix" begin
