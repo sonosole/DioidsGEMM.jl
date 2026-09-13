@@ -20,6 +20,7 @@ Base.eachindex(x::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: AbstractArray} = eachin
 Base.isempty(x::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: AbstractArray} = isempty(x.data)
 Base.eltype(::Type{Dioid{⊞,⊡,A}}) where {⊞,⊡, A <: AbstractArray} = eltype(A)
 Base.eltype(x::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: AbstractArray} = eltype(A)
+Base.IndexStyle(::Type{Dioid{⊞,⊡,A}}) where {⊞,⊡, A <: AbstractArray} = IndexStyle(A)
 
 # about creation of new
 function Base.similar(x::Dioid{⊞,⊡,A}, ::Type{T}=eltype(x), dims::Dims{N}=size(x)) where {⊞,⊡, A <: AbstractArray,T,N}
