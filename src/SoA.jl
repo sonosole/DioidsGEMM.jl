@@ -38,3 +38,7 @@ function Base.one(x::Dioid{⊞, ⊡, A}) where {⊞, ⊡, A <: AbstractArray}
     fill!(y.data, one(Dioid{⊞,⊡,eltype(A)}))
     return y
 end
+
+
+Base.findmax(x::Dioid) = findmax(x.data)
+Base.findmin(x::Dioid) = findmin(x.data)
