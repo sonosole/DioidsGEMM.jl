@@ -63,3 +63,21 @@ function Base.map!(f::Function, x::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: Abstra
     return x
 end
 
+
+
+
+import Base.Broadcast.broadcasted
+
+# (.+) like Dioid{⨁, ⨀}(rand([3.],3,4)) .+ Dioid{⨁, ⨀}(rand([4.],1,4))
+function broadcasted(::typeof(+),
+                    x::Dioid{⨁, ⨀, Ax},
+                    y::Dioid{⨁, ⨀, Ay}) where {⨁, ⨀, Ax <: AbstractArray, Ay <: AbstractArray}
+    return Dioid{⨁, ⨀}(⨁.(x.data, y.data))
+end
+
+# (.*) like Dioid{⨁,⨀}(rand([3.],3,4)) .* Dioid{⨁, ⨀}(rand([4.],1,4))
+function broadcasted(::typeof(*),
+                    x::Dioid{⨁, ⨀, Ax},
+                    y::Dioid{⨁, ⨀, Ay}) where {⨁, ⨀, Ax <: AbstractArray, Ay <: AbstractArray}
+    return Dioid{⨁, ⨀}(⨀.(x.data, y.data))
+end

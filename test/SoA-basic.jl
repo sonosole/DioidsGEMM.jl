@@ -12,5 +12,16 @@
     @test typeof(one(x)) == typeof(zero(x)) == typeof(x)
     @test all(Dioid{max,+}(a[1:2,3:4]) .== x[1:2,3:4])
     @test all(Dioid{max,+}(map(exp,a)) .== map(exp,x))
+
+    fn(x,y) = sqrt(x^2 + y^2)
+    _3 = Dioid{fn,+}(rand([3.],3,4))
+    _4 = Dioid{fn,+}(rand([4.],1,4))
+    _5 = Dioid{fn,+}(5ones(3,4))
+    @test all(_3 .+ _4 .== _5)
+
+    _3 = Dioid{+,fn}(rand([3.],3,4))
+    _4 = Dioid{+,fn}(rand([4.],1,4))
+    _5 = Dioid{+,fn}(5ones(3,4))
+    @test all(_3 .* _4 .== _5)
 end
 
