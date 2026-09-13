@@ -81,3 +81,49 @@ function broadcasted(::typeof(*),
                     y::Dioid{⨁, ⨀, Ay}) where {⨁, ⨀, Ax <: AbstractArray, Ay <: AbstractArray}
     return Dioid{⨁, ⨀}(⨀.(x.data, y.data))
 end
+
+
+
+#=
+# -------- broadcast with scalar --------
+julia> x = Dioid{min,+}(trunc.(rand(3,4),digits=2))
+Dioid{min,+} contains 3×4 Matrix{Float64}:
+ 0.78  0.34  0.56  0.73
+ 0.87  0.26  0.0   0.55
+ 0.51  0.33  0.6   0.42
+
+julia> x[1:2,3:4] .= 0.0
+Dioid{min,+} contains 2×2 view(::Matrix{Float64}, 1:2, 3:4) with eltype Float64:
+ 0.0  0.0
+ 0.0  0.0
+
+julia> x
+Dioid{min,+} contains 3×4 Matrix{Float64}:
+ 0.78  0.34  0.0  0.0
+ 0.87  0.26  0.0  0.0
+ 0.51  0.33  0.6  0.42
+
+
+# -------- broadcast with array --------
+julia> x = Dioid{min,+}(trunc.(rand(3,4),digits=2))
+Dioid{min,+} contains 3×4 Matrix{Float64}:
+ 0.32  0.45  0.54  0.51
+ 0.14  0.9   0.92  0.56
+ 0.99  0.54  0.16  0.98
+
+julia> x[1:2,3:4] .= ones(2,2)
+Dioid{min,+} contains 2×2 view(::Matrix{Float64}, 1:2, 3:4) with eltype Float64:
+ 1.0  1.0
+ 1.0  1.0
+
+julia> x
+Dioid{min,+} contains 3×4 Matrix{Float64}:
+ 0.32  0.45  1.0   1.0
+ 0.14  0.9   1.0   1.0
+ 0.99  0.54  0.16  0.98
+=#
+function Base.Broadcast.materialize!(dest::Dioid, bc::Base.Broadcast.Broadcasted)
+    copyto!(dest.data, bc)
+    return dest
+end
+
