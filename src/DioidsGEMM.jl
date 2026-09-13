@@ -3,14 +3,9 @@ module DioidsGEMM
 using Dioids
 using LoopVectorization
 
-
-function Base.show(io::IO, x::Dioid{⨁, ⨀, A}) where {⨁, ⨀, A <: AbstractArray}
-    print(io, "Dioid{$⨁,$⨀} contains ")
-    display(x.data)
-end
-
-include("matmat.jl")
-include("matvec.jl")
-include("vecmat.jl")
+include("SoA.jl")
+include("SoA-matmat.jl")
+include("SoA-matvec.jl")
+include("SoA-vecmat.jl")
 
 end # module DioidsGEMM
