@@ -10,5 +10,6 @@
     @test eltype(similar(x)) == eltype(x)
     @test isempty(x) == false
     @test typeof(one(x)) == typeof(zero(x)) == typeof(x)
+    @test all(Dioid{max,+}(a[1:2,3:4]) .== x[1:2,3:4])
 end
 

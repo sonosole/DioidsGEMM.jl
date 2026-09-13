@@ -19,11 +19,11 @@ Base.length(x::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: AbstractArray} = length(x.
 Base.eachindex(x::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: AbstractArray} = eachindex(x.data)
 Base.isempty(x::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: AbstractArray} = isempty(x.data)
 Base.eltype(::Type{Dioid{⊞,⊡,A}}) where {⊞,⊡, A <: AbstractArray} = eltype(A)
-Base.eltype(x::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: AbstractArray} = eltype(A)
+Base.eltype(::Dioid{⊞,⊡,A}) where {⊞,⊡, A <: AbstractArray} = eltype(A)
 Base.IndexStyle(::Type{Dioid{⊞,⊡,A}}) where {⊞,⊡, A <: AbstractArray} = IndexStyle(A)
 
 # about creation of new
-function Base.similar(x::Dioid{⊞,⊡,A}, ::Type{T}=eltype(x), dims::Dims{N}=size(x)) where {⊞,⊡, A <: AbstractArray,T,N}
+function Base.similar(x::Dioid{⊞,⊡,A}, ::Type{T}=eltype(A), dims::Dims{N}=size(x)) where {⊞,⊡, A <: AbstractArray,T,N}
     return Dioid{⊞,⊡}(similar(x.data, T, dims))
 end
 
@@ -42,3 +42,13 @@ end
 
 Base.findmax(x::Dioid) = findmax(x.data)
 Base.findmin(x::Dioid) = findmin(x.data)
+
+
+function Base.getindex(x::Dioid{⊞, ⊡, A}, i...) where {⊞, ⊡, A <: AbstractArray}
+    return Dioid{⊞, ⊡}(view(x.data, i...))
+end
+
+function Base.setindex!(x::Dioid{⊞, ⊡, A}, v, i...) where {⊞, ⊡, A <: AbstractArray}
+    setindex!(x.data, v, i...)
+    return x
+end
