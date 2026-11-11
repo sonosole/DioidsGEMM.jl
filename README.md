@@ -8,7 +8,7 @@ $$
 
 $$
 
-[![Build Status](https://github.com/sonosole/DioidsGEMM.jl/actions/workflows/CI.yml/badge.svg?branch=)](https://github.com/sonosole/DioidsGEMM.jl/actions/workflows/CI.yml?query=branch%3A) [![Coverage](https://codecov.io/gh/sonosole/DioidsGEMM.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/sonosole/DioidsGEMM.jl)
+[![Build Status](https://github.com/sonosole/DioidsGEMM.jl/actions/workflows/CI.yml/badge.svg?branch=master)](https://github.com/sonosole/DioidsGEMM.jl/actions/workflows/CI.yml?query=branch%3A) [![Coverage](https://codecov.io/gh/sonosole/DioidsGEMM.jl/branch/master/graph/badge.svg)](https://codecov.io/gh/sonosole/DioidsGEMM.jl)
 
 
 > Fast Semiring matrix multiplication library. It's an extendtion package for [Dioids.jl](https://github.com/sonosole/Dioids.jl).
