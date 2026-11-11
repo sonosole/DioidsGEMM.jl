@@ -5,7 +5,7 @@ authors = ["Sole sonosole@163.com>"]
 
 
 [compat]
-julia = "1"
+julia = "1.10, 1.11, 1.12, 1.13"
 Dioids = "0.1"
 LoopVectorization = "0.12.174"
 
