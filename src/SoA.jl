@@ -2,9 +2,9 @@
 
 
 # show falls back to its innner AbstractArray
-function Base.show(io::IO, x::Dioid{⨁, ⨀, A}) where {⨁, ⨀, A <: AbstractArray}
-    print(io, "Dioid{$⨁,$⨀} contains ")
-    display(x.data)
+function Base.show(io::IO, ::MIME"text/plain", x::Dioid{⨁,⨀,A}) where {⨁,⨀, A <: AbstractArray}
+    println(io, "Dioid{$⨁,$⨀} containing:")
+    show(io, MIME"text/plain"(), x.data)
 end
 
 
