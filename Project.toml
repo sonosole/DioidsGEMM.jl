@@ -1,11 +1,11 @@
 name = "DioidsGEMM"
 uuid = "e048deda-5dbe-43ea-a194-a49579d4c0b1"
-version = "0.1.0"
+version = "0.1.1"
 authors = ["Sole sonosole@163.com>"]
 
 
 [compat]
-julia = "1.10, 1.11, 1.12, 1.13"
+julia = "1.10"
 Dioids = "0.1"
 LoopVectorization = "0.12.174"
 
