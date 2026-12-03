@@ -1,12 +1,6 @@
-$$
-\Huge{
-    \bf
-    \color{RoyalBlue}{Dioids}
-    \color{Orange}{GEMM.jl}
-    \color{purple}{{\ }^{👁}⎣{}^{👁}}
-    }
-
-$$
+<div align="center">
+  <img src="doc/logo.svg" alt="DioidsGEMM.jl" width="716">
+</div>
 
 [![Build Status](https://github.com/sonosole/DioidsGEMM.jl/actions/workflows/CI.yml/badge.svg?branch=master)](https://github.com/sonosole/DioidsGEMM.jl/actions/workflows/CI.yml?query=branch%3A) [![Coverage](https://codecov.io/gh/sonosole/DioidsGEMM.jl/branch/master/graph/badge.svg)](https://codecov.io/gh/sonosole/DioidsGEMM.jl)
 
